@@ -1,0 +1,26 @@
+=== Cooled Thermal Benchmark (2026-12-24 10:23:33) | start gpu=39.0C TPDX=39.0C ===
+
+--- 1024x1024 -> 4096x4096 (high-fidelity-4x, --pad 64, cooled 3x alt) ---
+round 1 (cooled 0s to gpu=39.0C TPDX=39.0C):
+  Metal 4       6.735s | gpu 39.0 -> peak 87.4 -> 73.4 C | TPDX peak 69.7 C
+  Stock MVK    16.246s | gpu 47.6 -> peak 84.1 -> 75.4 C | TPDX peak 69.0 C
+round 2 (cooled 9s to gpu=51.8C TPDX=49.8C):
+  Metal 4       6.746s | gpu 51.8 -> peak 95.8 -> 95.3 C | TPDX peak 75.9 C
+  Stock MVK    16.207s | gpu 50.4 -> peak 88.6 -> 78.5 C | TPDX peak 71.5 C
+round 3 (cooled 15s to gpu=51.7C TPDX=50.7C):
+  Metal 4       6.736s | gpu 51.7 -> peak 96.6 -> 95.8 C | TPDX peak 79.5 C
+  Stock MVK    17.104s | gpu 51.3 -> peak 90.2 -> 77.8 C | TPDX peak 74.0 C
+MEDIAN 1024: m5=6.736s [6.735, 6.746, 6.736] | stock=16.246s [16.246, 16.207, 17.104] | speedup=2.41x
+
+--- Double 16x 256->1024->4096 (high-fidelity-4x, --pad 64, cooled 3x alt) ---
+round 1 (cooled 22s to gpu=51.2C TPDX=50.4C):
+  Metal 4       7.648s | gpu 51.2 -> peak 97.7 -> 92.2 C | TPDX peak 79.3 C
+  Stock MVK    18.939s | gpu 51.8 -> peak 92.2 -> 79.6 C | TPDX peak 75.5 C
+round 2 (cooled 25s to gpu=51.2C TPDX=50.9C):
+  Metal 4       7.177s | gpu 51.2 -> peak 98.3 -> 90.4 C | TPDX peak 80.2 C
+  Stock MVK    18.944s | gpu 51.8 -> peak 91.6 -> 81.0 C | TPDX peak 75.4 C
+round 3 (cooled 25s to gpu=51.3C TPDX=50.8C):
+  Metal 4       7.659s | gpu 51.3 -> peak 99.0 -> 84.7 C | TPDX peak 79.7 C
+  Stock MVK    18.933s | gpu 51.6 -> peak 91.4 -> 82.1 C | TPDX peak 75.3 C
+MEDIAN DBL16: m5=7.648s [7.648, 7.177, 7.659] | stock=18.939s [18.939, 18.944, 18.933] | speedup=2.48x
+DONE

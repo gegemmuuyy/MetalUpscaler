@@ -1,0 +1,30 @@
+=== MetalUpscaler Whole-Process Alternating Benchmark (2026-12-24 10:14:18) ===
+Input: synthetic (512/1024)  |  Models: /Applications/Upscayl.app/Contents/Resources/models
+
+--- Single-pass 4x (512x512 -> 2048x2048, 3x alternating, --runs 1) ---
+upscayl-lite-4x         m5=0.257s [1.042, 0.253, 0.257]  stock=0.676s [0.678, 0.676, 0.667]  speedup=2.63x  PSNR=53.82dB MAE=0.1518 max=176 exact=86.6%
+high-fidelity-4x        m5=1.265s [1.572, 1.225, 1.265]  stock=4.484s [4.251, 4.484, 4.746]  speedup=3.54x  PSNR=41.26dB MAE=0.5293 max=191 exact=67.4%
+upscayl-standard-4x     m5=1.166s [1.166, 1.334, 1.142]  stock=4.266s [4.464, 4.245, 4.266]  speedup=3.66x  PSNR=46.77dB MAE=0.5262 max=149 exact=64.8%
+ultrasharp-4x           m5=1.196s [1.202, 1.183, 1.196]  stock=4.181s [4.343, 4.181, 4.109]  speedup=3.50x  PSNR=50.51dB MAE=0.2551 max=119 exact=81.3%
+remacri-4x              m5=1.168s [1.199, 1.168, 1.168]  stock=4.253s [4.253, 4.251, 4.274]  speedup=3.64x  PSNR=50.82dB MAE=0.1078 max=128 exact=92.3%
+ultramix-balanced-4x    m5=1.218s [1.261, 1.212, 1.218]  stock=4.372s [4.372, 4.388, 4.331]  speedup=3.59x  PSNR=54.65dB MAE=0.1278 max=115 exact=89.2%
+
+--- Single-pass 4x tiled (1024x1024 -> 4096x4096, high-fidelity-4x, --tile 512 --pad 64) ---
+1024-tiled-vs-stock     m5=7.153s  stock=16.925s  speedup=2.37x  PSNR=44.16dB MAE=0.4030 max=247 exact=70.7%
+seam (tiled vs untiled): untiled=5.719s  overall_MAE=0.2044 max=255  x=2048_MAE=0.2066 max=39  y=2048_MAE=0.1498 max=38
+
+--- Double Upscayl 16x (256->1024->4096, high-fidelity-4x, 3x alternating) ---
+double-16x-hf           m5=13.204s [9.791, 13.312, 13.204]  stock=24.858s [22.655, 24.858, 26.619]  speedup=1.88x  PSNR=36.58dB MAE=1.4651 max=250 exact=31.3%
+double-16x max_err loc: (y=12, x=3258) val=250 near_tile_seam=False p99=15.0 p99.9=63.0
+
+--- Verification checks ---
+alpha (rrdb): size=512x512 corner_alpha=0 center_alpha=180 rgb_PSNR_vs_stock=52.03dB MAE=0.3199
+odd   (rrdb): size=2000x1332 PSNR=47.09dB MAE=0.5144 edge_MAE=1.0562 exact=64.2%
+exif  (rrdb): size=400x800 top_rgb=[249, 228, 27] bot_rgb=[35, 61, 182] yellow_at_top=True
+p3    (rrdb): profile='Display P3' red=[244, 11, 10] blue=[10, 87, 255] green=[8, 252, 38]
+alpha (lite): size=512x512 corner_alpha=0 center_alpha=180 rgb_PSNR_vs_stock=60.27dB MAE=0.0593
+odd   (lite): size=2000x1332 PSNR=52.85dB MAE=0.1735 edge_MAE=0.9744 exact=85.4%
+exif  (lite): size=400x800 top_rgb=[255, 223, 0] bot_rgb=[40, 62, 180] yellow_at_top=True
+p3    (lite): profile='Display P3' red=[253, 10, 12] blue=[20, 89, 250] green=[19, 250, 45]
+
+DONE

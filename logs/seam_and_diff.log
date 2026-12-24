@@ -1,0 +1,15 @@
+=== Synthetic 1024->4096 (untiled=4.287s, pad32=5.252s, pad64=6.401s) ===
+pad32 vs untiled: overall_MAE=0.2171 max=255 | x=2048_MAE=0.5445 max=40 | y=2048_MAE=0.4529 max=40
+  max_diff loc=(y=0, x=2257) tiled=[255, 255, 255] untiled=[140, 0, 106] val=255
+  diff>10: 41615 px  diff>40: 8565 px  diff>100: 1713 px
+pad64 vs untiled: overall_MAE=0.2044 max=255 | x=2048_MAE=0.2066 max=39 | y=2048_MAE=0.1498 max=38
+  max_diff loc=(y=0, x=2257) tiled=[255, 255, 255] untiled=[140, 0, 106] val=255
+  diff>10: 42186 px  diff>40: 9080 px  diff>100: 2003 px
+
+=== Local photo 1024->4096 (untiled=4.505s, pad32=5.499s, pad64=6.745s) ===
+pad32 vs untiled: overall_MAE=0.4148 max=133 | x=2048_MAE=1.0852 max=71 | y=2048_MAE=0.6797 max=16
+  max_diff loc=(y=4043, x=2356) tiled=[48, 54, 60] untiled=[179, 187, 179] val=133
+  diff>10: 102509 px  diff>40: 6034 px  diff>100: 108 px
+pad64 vs untiled: overall_MAE=0.4027 max=157 | x=2048_MAE=0.3994 max=76 | y=2048_MAE=0.2843 max=19
+  max_diff loc=(y=4043, x=2356) tiled=[29, 30, 30] untiled=[179, 187, 179] val=157
+  diff>10: 109660 px  diff>40: 6530 px  diff>100: 133 px
